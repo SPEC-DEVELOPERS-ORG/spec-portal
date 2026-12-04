@@ -3,24 +3,30 @@ import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
+import ThemeToggle from "./components/ThemeToggle";
 import Welcome from './pages/Welcome'
 import Login from './pages/Login'
-import Home from './pages/Home'
+import ApplyDivision from './pages/ApplyDivision'
+
+import DivisionPlaceholder from './pages/DivisionPlaceholder'
 
 export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
+          <ThemeToggle />
           <Routes>
             {/* public pages */}
             <Route path="/" element={<Welcome />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/apply" element={<ApplyDivision />} />
 
             {/* pages that need login */}
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
-                <Route path="/home" element={<Home />} />
+                
+                <Route path="/divisions/:slug" element={<DivisionPlaceholder />} />
                 {/* Person B and C will add their routes here */}
               </Route>
             </Route>

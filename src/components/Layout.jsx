@@ -4,7 +4,6 @@ import { useAuth } from '../context/AuthContext'
 import Logo from './Logo'
 
 const links = [
-  ['/home', 'Home'],
   ['/divisions', 'Divisions'],
   ['/team-matcher', 'Team matcher'],
   ['/projects', 'Projects'],
@@ -22,17 +21,17 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-navy dark:text-white">
-      <nav className="flex items-center gap-2 border-b border-gray-200 dark:border-white/10 px-6 py-3">
-        <Logo className="text-xl text-spec mr-4" />
+    <div className="min-h-screen bg-page text-ink">
+      <nav className="flex items-center gap-2 overflow-x-auto border-b border-line px-6 py-3">
+        <Logo width={58} className="mr-4 flex-none text-spec" />
 
         {links.map(([to, label]) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `px-4 py-2 rounded-lg transition ${
-                isActive ? 'bg-spec/20 text-spec' : 'hover:bg-black/5 dark:hover:bg-white/10'
+              `whitespace-nowrap rounded-lg px-4 py-2 transition ${
+                isActive ? 'bg-tint font-semibold text-spec' : 'text-mute hover:bg-tint'
               }`
             }
           >
@@ -41,10 +40,8 @@ export default function Layout() {
         ))}
 
         <div className="ml-auto flex items-center gap-4">
-          <button onClick={toggle} className="text-lg" title="Toggle theme">
-            {dark ? '☀️' : '🌙'}
-          </button>
-          <button onClick={handleLogout} className="hover:text-spec">Sign out</button>
+         
+          <button onClick={handleLogout} className="whitespace-nowrap text-mute hover:text-spec">Sign out</button>
         </div>
       </nav>
 
