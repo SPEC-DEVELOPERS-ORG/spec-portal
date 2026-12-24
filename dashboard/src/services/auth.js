@@ -1,20 +1,13 @@
-// All login logic lives in this file. When the backend is ready,
-// set VITE_USE_MOCK=false and only the real branch below is used.
+// Mock authentication is opt-in for local development.
+// By default, authentication uses the shared backend.
 const API = import.meta.env.VITE_API_URL;
-const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
-
-export const STAFF_ROLES = ["executive", "division_lead", "mentor"];
-
-export const ROLE_HOME = {
-  executive: "/executive/overview",
-  division_lead: "/lead/overview",
-  mentor: "/mentor/mentees",
-};
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
+export { STAFF_ROLES, ROLE_HOME } from "../config/roles";
 
 // Test accounts, only used while VITE_USE_MOCK is true. Remove later.
 const MOCK_USERS = {
   "executive@spec.club": { id: 1, name: "Executive Board", role: "executive" },
-  "lead@spec.club": { id: 2, name: "Riya S.", role: "division_lead", division: "dev" },
+  "head@spec.club": { id: 2, name: "Riya S.", role: "division_head", division: "dev" },
   "mentor@spec.club": { id: 3, name: "Samuel T.", role: "mentor" },
   "member@spec.club": { id: 4, name: "Abel T.", role: "member" },
 };
