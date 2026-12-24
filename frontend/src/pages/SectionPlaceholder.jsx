@@ -11,10 +11,10 @@ export default function SectionPlaceholder({ title, description }) {
       <p className="mt-2 text-sm text-mute sm:text-base">{description}</p>
       <div className="mt-6 flex justify-center">
         <Link
-          to="/home"
+          to="/my-division"
           className="inline-flex items-center gap-2 rounded-xl bg-spec px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-spec-dark"
         >
-          <span>Back to Dashboard</span>
+          <span>Back to My Division</span>
           <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </div>

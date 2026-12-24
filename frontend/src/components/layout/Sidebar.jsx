@@ -38,8 +38,8 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const { slug: routeSlug } = useParams()
   const division = getDivision(user?.division || routeSlug)
   const requestedTab = new URLSearchParams(search).get('tab') || 'overview'
-  const divisionPageActive = pathname === '/dashboard' || pathname.startsWith('/divisions/')
-  const myDivisionActive = pathname === '/dashboard' || (pathname.startsWith('/divisions/') && requestedTab === 'overview')
+  const divisionPageActive = pathname === '/my-division' || pathname.startsWith('/divisions/')
+  const myDivisionActive = pathname === '/my-division' || (pathname.startsWith('/divisions/') && requestedTab === 'overview')
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -58,7 +58,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const renderDivisionLinks = (mobile = false) => sectionLinks.map(({ tab, label, icon: Icon }) => {
     const target = division || routeSlug
       ? `/divisions/${division?.slug || routeSlug}?tab=${tab}`
-      : `/dashboard?tab=${tab}`
+      : `/my-division?tab=${tab}`
     const active = divisionPageActive && requestedTab === tab && tab !== 'overview'
     return (
       <NavLink
@@ -90,7 +90,7 @@ export default function Sidebar({ collapsed, mobileOpen, onCloseMobile }) {
   const renderNavigation = (mobile = false) => (
     <nav className="flex flex-1 flex-col gap-1 p-3">
       <NavLink
-        to="/dashboard"
+        to={division ? `/divisions/${division.slug}?tab=overview` : '/my-division'}
         end
         onClick={mobile ? onCloseMobile : undefined}
         title={collapsed && !mobile ? 'My Division' : undefined}

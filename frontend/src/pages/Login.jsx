@@ -15,7 +15,7 @@ export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-  const redirectTo = location.state?.from?.pathname || '/dashboard'
+  const redirectTo = location.state?.from?.pathname || '/my-division'
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -87,7 +87,7 @@ export default function Login() {
 
           <p className="pt-2 text-center text-mute">
             New to SPEC?{' '}
-            <Link to={`/apply${division ? `?division=${division}` : ''}`} className="font-semibold text-spec underline">
+                       <Link to="/#divisions" className="font-semibold text-spec underline">
               Apply to Division
             </Link>
           </p>

@@ -72,8 +72,8 @@ export default function Topbar({ onToggleSidebar }) {
         </button>
 
         <Link
-          to="/dashboard"
-          aria-label="Go to member dashboard"
+          to="/my-division"
+          aria-label="Go to My Division"
           className="flex items-center gap-2 text-spec"
         >
           <Logo width={66} />
