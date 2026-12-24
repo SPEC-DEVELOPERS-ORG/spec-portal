@@ -43,7 +43,7 @@ export const divisionCards = [
     id: 'd1',
     slug: 'competitive',
     title: 'Competitive',
-    text: 'This division aims to strengthen students’ problem-solving and algorithmic thinking abilities. It provides consistent training and exposure to competitive programming contests. ', 
+    text: 'This division aims to strengthen students’ problem-solving and algorithmic thinking abilities. ', 
 activities: [
 ' Weekly problem-solving sessions and coding challenges. ',
 ' Team formation and coaching for ICPC, EtCPC, and other national/international contests. ',
@@ -69,7 +69,7 @@ activities: [
     id: 'd3',
     slug: 'capacity-building',
     title: 'Capacity Building',
-    text: "This division is responsible for the overall growth and sustainability of the club. It focuses on expanding membership, strengthening the club's public image, and ensuring continuous skill and leadership development among members. The division also plays a key role in planning and coordinating major club activities such as seminars, workshops, and hackathons, while maintaining strong relationships with industry professionals and other university communities. ",
+    text: "This division is responsible for the overall growth and sustainability of the club. It focuses on expanding membership, strengthening the club's public image, and ensuring continuous skill and leadership development among members.                                                                                                                                                                                  ",
 activities: [
 'Organizing seminars, public talks, and experience-sharing sessions with tech professionals and partner clubs.',
 'Coordinating club-wide events such as hackathons, bootcamps, and training programs. ',
