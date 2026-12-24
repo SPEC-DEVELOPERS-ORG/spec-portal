@@ -155,6 +155,14 @@ export function ClockIcon({ className }) {
   )
 }
 
+export function ActivityIcon({ className }) {
+  return (
+    <IconBase className={className}>
+      <path d="M3 12h4l2.5-7 5 14 2.5-7H21" />
+    </IconBase>
+  )
+}
+
 export function CircleIcon({ className }) {
   return (
     <IconBase className={className}>
@@ -185,6 +193,16 @@ export function ShieldIcon({ className }) {
   return (
     <IconBase className={className}>
       <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+    </IconBase>
+  )
+}
+
+export function AwardIcon({ className }) {
+  return (
+    <IconBase className={className}>
+      <circle cx="12" cy="8" r="5" />
+      <path d="M8.5 12 7 21l5-2.5 5 2.5-1.5-9" />
+      <path d="m10 8 1.3 1.3L14.5 6" />
     </IconBase>
   )
 }

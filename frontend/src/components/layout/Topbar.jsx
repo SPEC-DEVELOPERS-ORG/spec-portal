@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth'
 import { useTheme } from '../../context/useTheme'
 import { getDivision } from '../../data/divisions'
-import { demoNotifications } from '../../data/dashboardDemo'
 import Logo from '../Logo'
 import Avatar from '../ui/Avatar'
 import {
@@ -22,7 +21,7 @@ export default function Topbar({ onToggleSidebar }) {
 
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
-  const [notifications, setNotifications] = useState(demoNotifications)
+  const notifications = []
 
   const notifRef = useRef(null)
   const profileRef = useRef(null)
@@ -52,10 +51,6 @@ export default function Topbar({ onToggleSidebar }) {
       document.removeEventListener('keydown', onKeyDown)
     }
   }, [])
-
-  const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
-  }
 
   const handleLogout = () => {
     setProfileOpen(false)
@@ -119,39 +114,28 @@ export default function Topbar({ onToggleSidebar }) {
                   <p className="text-sm font-semibold text-ink">Notifications</p>
                   
                 </div>
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={markAllRead}
-                    className="cursor-pointer text-xs font-medium text-spec hover:underline"
-                  >
-                    Mark all read
-                  </button>
-                )}
               </div>
 
               <div className="my-1 border-t border-line" />
 
-              <ul className="max-h-72 space-y-1 overflow-y-auto">
-                {notifications.map((item) => (
-                  <li
-                    key={item.id}
-                    className={`rounded-xl px-3 py-2.5 text-sm ${
-                      item.read ? 'opacity-75' : 'bg-tint'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="font-medium text-ink">{item.title}</p>
-                      <span className="flex-none text-[11px] text-mute">
-                        {item.time}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-mute">
-                      {item.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              {notifications.length === 0 ? (
+                <p className="px-3 py-6 text-center text-sm text-mute">No notifications available.</p>
+              ) : (
+                <ul className="max-h-72 space-y-1 overflow-y-auto">
+                  {notifications.map((item) => (
+                    <li
+                      key={item.id}
+                      className={`rounded-xl px-3 py-2.5 text-sm ${item.read ? 'opacity-75' : 'bg-tint'}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-medium text-ink">{item.title}</p>
+                        <span className="flex-none text-[11px] text-mute">{item.time}</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-mute">{item.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
         </div>
@@ -182,8 +166,7 @@ export default function Topbar({ onToggleSidebar }) {
                   {user?.name || 'Member'}
                 </p>
                 <p className="mt-0.5 truncate text-xs text-mute">
-                  {division ? `${division.name} Division` : 'SPEC Member'} ·{' '}
-                  <span className="capitalize">{user?.role || 'student'}</span>
+                  {division ? `${division.name} Division` : 'SPEC Member'}
                 </p>
               </div>
 

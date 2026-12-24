@@ -73,7 +73,7 @@ export default function PersonalInfoSection({
       return
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      setFileError('Image must be 1 MB or smaller for local browser preview storage.')
+      setFileError('Image must be 1 MB or smaller.')
       e.target.value = ''
       return
     }
@@ -143,9 +143,6 @@ export default function PersonalInfoSection({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-spec/12 px-2.5 py-0.5 text-[11px] font-medium text-spec">
-            Editable
-          </span>
           {!isEditing && (
             <button
               type="button"

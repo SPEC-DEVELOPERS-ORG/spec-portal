@@ -7,12 +7,6 @@ export default function ProfileHeader({
   isEditing,
   onStartEdit,
 }) {
-  const roleLabel = user?.role
-    ? user.role === 'admin'
-      ? 'Administrator'
-      : user.role[0].toUpperCase() + user.role.slice(1)
-    : 'Member'
-
   return (
     <section className="relative overflow-hidden rounded-2xl bg-spec p-6 text-white sm:p-8">
       <span
@@ -37,9 +31,6 @@ export default function ProfileHeader({
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
               <span className="rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">
                 {division ? `${division.icon} ${division.name} Division` : 'Division not assigned'}
-              </span>
-              <span className="rounded-full border border-white/25 px-3 py-1 capitalize">
-                {roleLabel}
               </span>
             </div>
 

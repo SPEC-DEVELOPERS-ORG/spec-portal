@@ -9,12 +9,14 @@ import Welcome from './pages/Welcome'
 import Login from './pages/Login'
 import ApplyDivision from './pages/ApplyDivision'
 import Dashboard from './pages/Dashboard'
-import MyDivision from './pages/MyDivision'
 import DivisionDetails from './pages/DivisionDetails'
 import Events from './pages/Events'
 import Profile from './pages/Profile'
 import Showcase from './pages/Showcase'
 import Telegram from './pages/Telegram'
+import Activity from './pages/Activity'
+import { useAuth } from './context/useAuth'
+import { isAdmin } from './utils/access'
 
 function PublicLayout() {
   return (
@@ -23,6 +25,13 @@ function PublicLayout() {
       <Outlet />
     </>
   )
+}
+
+function DashboardEntry() {
+  const { user } = useAuth()
+  return isAdmin(user)
+    ? <Dashboard />
+    : <DivisionDetails divisionSlug={user?.division} />
 }
 
 export default function App() {
@@ -41,13 +50,14 @@ export default function App() {
             {/* Protected member pages */}
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard" element={<DashboardEntry />} />
                 <Route path="/home" element={<Navigate to="/dashboard" replace />} />
-                <Route path="/divisions" element={<MyDivision />} />
+                <Route path="/divisions" element={<Navigate to="/dashboard" replace />} />
                 <Route element={<DivisionRoute />}>
                   <Route path="/divisions/:slug" element={<DivisionDetails />} />
                 </Route>
                 <Route path="/events" element={<Events />} />
+                <Route path="/activity" element={<Activity />} />
                 <Route path="/showcase" element={<Showcase />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/telegram" element={<Telegram />} />

@@ -310,18 +310,31 @@ export function getVisibleEventsForUser(user) {
 
 // Splits events into upcoming (Ongoing first, then chronological ascending)
 // and past (reverse chronological descending for easy browsing).
+export function getEventStatus(event, referenceDate = new Date()) {
+  if (event.status === 'Cancelled') return 'Cancelled'
+  const today = new Date(referenceDate)
+  today.setHours(0, 0, 0, 0)
+  const date = new Date(`${event.date}T00:00:00`)
+  if (Number.isNaN(date.getTime())) return event.status || 'Upcoming'
+  date.setHours(0, 0, 0, 0)
+  if (date.getTime() < today.getTime()) return 'Completed'
+  return date.getTime() === today.getTime() ? 'Ongoing' : 'Upcoming'
+}
+
 export function splitAndSortEvents(events) {
   const upcoming = events
-    .filter((event) => event.status === 'Ongoing' || event.status === 'Upcoming')
+    .filter((event) => getEventStatus(event) === 'Ongoing' || getEventStatus(event) === 'Upcoming')
     .sort((a, b) => {
-      if (a.status !== b.status) {
-        return a.status === 'Ongoing' ? -1 : 1
+      const firstStatus = getEventStatus(a)
+      const secondStatus = getEventStatus(b)
+      if (firstStatus !== secondStatus) {
+        return firstStatus === 'Ongoing' ? -1 : 1
       }
       return a.date.localeCompare(b.date)
     })
 
   const past = events
-    .filter((event) => event.status === 'Completed')
+    .filter((event) => getEventStatus(event) === 'Completed')
     .sort((a, b) => b.date.localeCompare(a.date))
 
   return { upcoming, past }

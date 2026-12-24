@@ -1,13 +1,14 @@
 import { useState } from 'react'
 
 function getInitials(name = '') {
-  const cleaned = String(name).trim()
-  if (!cleaned) return 'SP'
-  const parts = cleaned.split(/[\s.@_-]+/).filter(Boolean)
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
-  }
-  return cleaned.slice(0, 2).toUpperCase()
+  const words = String(name)
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.replace(/[^\p{L}]/gu, ''))
+    .filter(Boolean)
+  if (words.length === 0) return 'SP'
+  if (words.length === 1) return words[0][0].toUpperCase()
+  return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase()
 }
 
 const SIZES = {

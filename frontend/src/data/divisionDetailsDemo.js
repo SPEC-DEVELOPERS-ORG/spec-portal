@@ -1,6 +1,7 @@
 // Scoped frontend prototype/demo data for Division Details.
 // Do NOT treat roadmap statuses or teammate entries as live backend records.
 // Every getter strictly filters by division slug and never falls back to another division.
+import { canUseSampleData } from './sampleData'
 
 const ROADMAPS = {
   competitive: [
@@ -242,7 +243,7 @@ const TEAMMATES = {
 }
 
 export function getDivisionRoadmap(slug) {
-  return slug && Object.hasOwn(ROADMAPS, slug) ? ROADMAPS[slug] : null
+  return canUseSampleData && slug && Object.hasOwn(ROADMAPS, slug) ? ROADMAPS[slug] : null
 }
 
 // Dashboard progress and its milestone preview derive from these same records.
@@ -276,5 +277,5 @@ export function getDivisionResources(slug) {
 }
 
 export function getDivisionTeammates(slug) {
-  return slug && Object.hasOwn(TEAMMATES, slug) ? TEAMMATES[slug] : []
+  return canUseSampleData && slug && Object.hasOwn(TEAMMATES, slug) ? TEAMMATES[slug] : []
 }

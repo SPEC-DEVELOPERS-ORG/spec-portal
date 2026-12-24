@@ -1,9 +1,6 @@
 import { useAuth } from '../context/useAuth'
 import { getDivision } from '../data/divisions'
-import { demoShowcaseProjects } from '../data/dashboardDemo'
 import { getDashboardRoadmap } from '../data/divisionDetailsDemo'
-import { getUpcomingPreviewEvents } from '../data/eventsDemo'
-import WelcomeBanner from '../components/dashboard/WelcomeBanner'
 import StatCard from '../components/dashboard/StatCard'
 import LearningProgressCard from '../components/dashboard/LearningProgressCard'
 import UpcomingEventsCard from '../components/dashboard/UpcomingEventsCard'
@@ -24,16 +21,10 @@ export default function Dashboard() {
   const progressPercent = roadmap?.totalCount
     ? Math.round((roadmap.completedCount / roadmap.totalCount) * 100)
     : null
-  const upcomingEvents = getUpcomingPreviewEvents(user, 3)
+  const upcomingEvents = []
 
   return (
     <div className="space-y-6">
-      <WelcomeBanner
-        memberName={user?.name || 'Member'}
-        division={division}
-        role={user?.role}
-      />
-
       {/* Quick overview KPI cards */}
       <section aria-label="Member statistics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
@@ -71,7 +62,7 @@ export default function Dashboard() {
             division={division}
             divisionPath={divisionPath}
           />
-          <RecentProjectsCard projects={demoShowcaseProjects} />
+          <RecentProjectsCard projects={[]} />
         </div>
 
         <div className="space-y-6">
