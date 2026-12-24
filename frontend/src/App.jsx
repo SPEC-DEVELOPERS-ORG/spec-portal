@@ -3,7 +3,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
-import ThemeToggle from "./components/ThemeToggle";
+
 import Welcome from './pages/Welcome'
 import Login from './pages/Login'
 import ApplyDivision from './pages/ApplyDivision'
@@ -15,7 +15,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <BrowserRouter>
-          <ThemeToggle />
+          
           <Routes>
             {/* public pages */}
             <Route path="/" element={<Welcome />} />

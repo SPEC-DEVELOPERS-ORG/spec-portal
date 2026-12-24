@@ -14,11 +14,17 @@ export default function Achievements() {
   const items = achievements.filter((a) => filter === 'All' || a.type === filter)
 
   return (
-    <section id="achievements" className="bg-tint">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+    <section id="achievements" className="bg-tint px-6 py-10 md:px-12">
+     
+      <Reveal>
+        <h2 className="text-xl font-bold uppercase tracking-[0.2em] text-spec md:text-3xl">
+          ACHIEVEMENT AND PAST EVENTS
+        </h2>
+      </Reveal>
+
+      <div className="mx-auto max-w-7xl py-10">
         <Reveal>
-          <h2 className="text-3xl font-semibold">Achievements and past events</h2>
-          <p className="mt-2 text-mute">Highlights from what we have built, won and organized together.</p>
+          <p className="mt-2 text-lg text-mute">Highlights from what we have built, won and organized together.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             {filters.map(([value, label]) => (
               <button
@@ -34,24 +40,21 @@ export default function Achievements() {
           </div>
         </Reveal>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <Reveal key={item.id} delay={(i % 3) * 120}>
               <article className="group overflow-hidden rounded-2xl border border-line bg-page">
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="aspect-[4/3] overflow-hidden">
                   <div className="h-full w-full transition duration-500 group-hover:scale-105">
                     <Photo src={item.image} alt={item.title} icon={item.icon} tone={i} />
                   </div>
-                  <span className="absolute left-3 top-3 rounded-full bg-page/90 px-3 py-1 text-xs font-semibold text-ink">
-                    {item.type}
-                  </span>
                 </div>
-                <div className="p-4">
+                <div className="p-6">
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="font-semibold">{item.title}</h3>
+                    <h3 className="text-xl font-semibold text-spec">{item.title}</h3>
                     <span className="text-sm text-mute">{item.year}</span>
                   </div>
-                  <p className="mt-1 text-sm text-mute">{item.text}</p>
+                  <p className="mt-2 text-mute">{item.text}</p>
                 </div>
               </article>
             </Reveal>

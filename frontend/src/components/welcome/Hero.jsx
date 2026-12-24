@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Logo from '../Logo'
+import ThemeToggle from '../ThemeToggle'
 
 const rings = [
   { size: 'min(88vmin, 640px)', anim: 'animate-spin-slow', opacity: 'opacity-50' },
@@ -16,7 +17,10 @@ const corners = [
 
 export default function Hero() {
   return (
-    <header className="relative flex min-h-screen items-center justify-center overflow-hidden bg-spec px-6 text-center text-white">
+    <header className="relative flex min-h-screen items-center justify-center overflow-hidden bg-spec px-6 text-center text-white transition-colors duration-500 dark:bg-[#12394f]">
+      {/* theme toggle: top right corner, scrolls away with the page */}
+      <ThemeToggle className="absolute right-4 top-4 z-20" />
+
       {/* decorative squares */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
         {rings.map((r, i) => (
@@ -38,7 +42,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-xl">
         <div className="flex justify-center">
-          <Logo width={260} animate />
+          <Logo width={320} animate />
         </div>
         <p
           className="mt-4 animate-fade-up text-xs font-semibold tracking-[0.18em]"
@@ -47,7 +51,7 @@ export default function Hero() {
           SOFTWARE PROGRAMMING AND ENGINEERING CLUB
         </p>
         <h1
-          className="mt-5 animate-fade-up text-[clamp(26px,4.6vw,42px)] font-semibold leading-tight"
+          className="mt-5 animate-fade-up text-[clamp(20px,3.4vw,30px)] font-semibold leading-tight"
           style={{ animationDelay: '1.4s' }}
         >
           Build. Collaborate. Innovate.
@@ -59,12 +63,7 @@ export default function Hero() {
           >
             Get started
           </Link>
-          <Link
-            to="/apply"
-            className="rounded-xl border border-white/60 px-6 py-3 font-semibold transition hover:-translate-y-0.5 hover:bg-white/10"
-          >
-            Apply to Division
-          </Link>
+        
         </div>
       </div>
 
