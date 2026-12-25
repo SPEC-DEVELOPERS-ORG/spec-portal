@@ -1,87 +1,12 @@
 import { useState } from "react";
 import Card from "../../components/Card";
 import Button from "../../components/common/Button";
-import Field from "../../components/common/Field";
 import PageBanner from "../../components/common/PageBanner";
 import "./announcements.css";
-const INITIAL_FORM = {
-  title: "",
-  message: "",
-  audience: "both",
-  category: "general",
-  priority: "normal",
-  publishDate: "",
-};
 
 export default function Announcements() {
   const [announcements, setAnnouncements] = useState([]);
-
-  const [form, setForm] = useState(INITIAL_FORM);
-
-  const [showForm, setShowForm] = useState(false);
-  const [editingId, setEditingId] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-
-  function getStatus(date) {
-    if (!date) return "published";
-
-    const selectedDate = new Date(`${date}T00:00:00`);
-
-    return selectedDate > new Date() ? "scheduled" : "published";
-  }
-
-  function handleSubmit(e, saveAsDraft = false) {
-    e.preventDefault();
-
-    if (!form.title.trim() || !form.message.trim()) {
-      alert("Please enter an announcement title and message.");
-      return;
-    }
-
-    const announcement = {
-      ...form,
-      id: editingId || Date.now(),
-      status: saveAsDraft ? "draft" : getStatus(form.publishDate),
-      createdAt: new Date().toISOString(),
-    };
-
-    if (editingId) {
-      setAnnouncements((prev) =>
-        prev.map((item) =>
-          item.id === editingId ? announcement : item
-        )
-      );
-    } else {
-      setAnnouncements((prev) => [announcement, ...prev]);
-    }
-
-    setForm(INITIAL_FORM);
-    setEditingId(null);
-    setShowForm(false);
-  }
-
-  function handleEdit(item) {
-    setForm({
-      title: item.title,
-      message: item.message,
-      audience: item.audience,
-      category: item.category,
-      priority: item.priority,
-      publishDate: item.publishDate,
-    });
-
-    setEditingId(item.id);
-    setShowForm(true);
-  }
 
   function handleDelete(id) {
     if (!window.confirm("Delete this announcement?")) return;
@@ -117,18 +42,19 @@ export default function Announcements() {
   subtitle="Keep your division informed and connected."
   chips={["Division Head", "Communication"]}
 />
-
 <div className="announcement-toolbar">
-  <Button
-    onClick={() => {
-      setForm(INITIAL_FORM);
-      setEditingId(null);
-      setShowForm(!showForm);
-    }}
-  >
+  <Button disabled title="Announcement publishing is not connected yet">
     + Create Announcement
   </Button>
 </div>
+
+<Card>
+  <h3>Announcements temporarily unavailable</h3>
+  <p className="muted">
+    Publishing, saving drafts, and audience notifications are disabled
+    until announcement management is connected to the shared backend.
+  </p>
+</Card>
       {/* Statistics */}
       <div className="stats-grid">
 
@@ -153,120 +79,6 @@ export default function Announcements() {
         </Card>
 
       </div>
-
-      {/* Announcement form */}
-      {showForm && (
-        <Card className="announcement-form">
-
-          <h2>
-            {editingId ? "Edit Announcement" : "Create Announcement"}
-          </h2>
-
-          <form onSubmit={(e) => handleSubmit(e)}>
-
-            <Field label="Announcement Title">
-              <input
-                className="field"
-                name="title"
-                value={form.title}
-                onChange={handleChange}
-                placeholder="Enter announcement title"
-                required
-              />
-            </Field>
-
-            <Field label="Message">
-              <textarea
-                className="field"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Write your announcement..."
-                rows="5"
-                required
-              />
-            </Field>
-
-            <Field label="Audience">
-              <select
-                className="field"
-                name="audience"
-                value={form.audience}
-                onChange={handleChange}
-              >
-                <option value="members">Division Members</option>
-                <option value="mentors">Division Mentors</option>
-                <option value="both">Members and Mentors</option>
-              </select>
-            </Field>
-
-            <Field label="Category">
-              <select
-                className="field"
-                name="category"
-                value={form.category}
-                onChange={handleChange}
-              >
-                <option value="general">General</option>
-                <option value="events">Events</option>
-                <option value="training">Training</option>
-                <option value="important">Important Updates</option>
-              </select>
-            </Field>
-
-            <Field label="Priority">
-              <select
-                className="field"
-                name="priority"
-                value={form.priority}
-                onChange={handleChange}
-              >
-                <option value="normal">Normal</option>
-                <option value="high">High Priority</option>
-              </select>
-            </Field>
-
-            <Field label="Publish Date (optional)">
-              <input
-                className="field"
-                type="date"
-                name="publishDate"
-                value={form.publishDate}
-                onChange={handleChange}
-              />
-            </Field>
-
-            <div className="form-actions">
-
-              <Button type="submit">
-                {editingId ? "Save Changes" : "Publish Announcement"}
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={(e) => handleSubmit(e, true)}
-              >
-                Save as Draft
-              </Button>
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  setShowForm(false);
-                  setForm(INITIAL_FORM);
-                  setEditingId(null);
-                }}
-              >
-                Cancel
-              </Button>
-
-            </div>
-
-          </form>
-        </Card>
-      )}
 
       {/* Tabs */}
       <div className="announcement-tabs">
@@ -330,14 +142,6 @@ export default function Announcements() {
               </div>
 
               <div className="announcement-actions">
-
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleEdit(item)}
-                >
-                  Edit
-                </Button>
 
                 <Button
                   size="sm"

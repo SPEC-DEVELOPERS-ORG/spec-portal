@@ -19,12 +19,12 @@ export default function GiveFeedback() {
     sent.reload();
   }
 
-  const fields = mentees.data && [
+ const fields = mentees.data?.length > 0 ? [
     { name: "menteeId", label: "Mentee", type: "select", options: mentees.data.map((m) => ({ id: m.id, name: m.name })) },
     { name: "area", label: "Area", type: "select", options: AREAS },
     { name: "feedback", label: "Feedback", type: "textarea", required: true, placeholder: "What went well and what to work on" },
     { name: "improvements", label: "Recommended improvements", type: "textarea" },
-  ];
+ ] : null;
 
   return (
     <>

@@ -20,6 +20,8 @@ export default function Attendance() {
   const [marksKey, setMarksKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [attendanceLoad, setAttendanceLoad] = useState({ key: "", status: "idle", error: "" });
+  const [attendanceRetry, setAttendanceRetry] = useState(0);
 
   const sessions = activities.data && training.data
     ? [
@@ -33,26 +35,41 @@ export default function Attendance() {
     : sessions?.[0]?.key ?? "";
   const currentMarks = marksKey === selectedKey ? marks : {};
   const present = Object.values(currentMarks).filter(Boolean).length;
-  const [loadError, setLoadError] = useState("");
+  const attendanceStatus = attendanceLoad.key === selectedKey
+    ? attendanceLoad.status
+    : selectedKey ? "loading" : "idle";
+  const loadError = attendanceLoad.key === selectedKey && attendanceLoad.status === "error"
+    ? attendanceLoad.error
+    : "";
+  const attendanceReady = attendanceStatus === "loaded" && marksKey === selectedKey;
   const pageError = members.error || activities.error || training.error;
 
   useEffect(() => {
-    if (!selectedKey) return;
+    if (!selectedKey) {
+      setAttendanceLoad({ key: "", status: "idle", error: "" });
+      return;
+    }
     let alive = true;
+    setAttendanceLoad({ key: selectedKey, status: "loading", error: "" });
     getAttendance(selectedKey)
       .then((attendance) => {
         if (!alive) return;
         setMarks(attendance);
         setMarksKey(selectedKey);
-        setLoadError("");
+        setAttendanceLoad({ key: selectedKey, status: "loaded", error: "" });
       })
       .catch((error) => {
-        if (alive) setLoadError(error.message || "Could not load attendance.");
+        if (alive) setAttendanceLoad({
+          key: selectedKey,
+          status: "error",
+          error: error.message || "Could not load attendance.",
+        });
       });
     return () => { alive = false; };
-  }, [selectedKey]);
+  }, [selectedKey, attendanceRetry]);
 
   async function save() {
+    if (!attendanceReady || busy) return;
     setBusy(true);
     try {
       await saveAttendance(selectedKey, currentMarks);
@@ -80,16 +97,22 @@ export default function Attendance() {
               {sessions.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
             </select>
           </label>
+          {attendanceStatus === "loading" && <p className="muted" role="status">Loading attendance…</p>}
+          {loadError && (
+            <div className="form-actions">
+              <Button variant="outline" onClick={() => setAttendanceRetry((attempt) => attempt + 1)}>Retry loading attendance</Button>
+            </div>
+          )}
           {members.data.map((m) => (
             <div className="member-line" key={m.id}>
               <span className="row-main" style={{ alignItems: "center" }}><Avatar name={m.name} size={32} />{m.name}</span>
-              <button type="button" className="chip" aria-pressed={!!currentMarks[m.id]} onClick={() => setMarks((x) => ({ ...x, [m.id]: !currentMarks[m.id] }))}>
+              <button type="button" className="chip" aria-pressed={!!currentMarks[m.id]} disabled={!attendanceReady} onClick={() => setMarks((x) => ({ ...x, [m.id]: !currentMarks[m.id] }))}>
                 {currentMarks[m.id] ? "Present" : "Absent"}
               </button>
             </div>
           ))}
           <div className="form-actions">
-            <Button disabled={busy} onClick={save}>{busy ? "Saving…" : "Save attendance"}</Button>
+            <Button disabled={busy || !attendanceReady} onClick={save}>{busy ? "Saving…" : "Save attendance"}</Button>
             {message && <span role="status" className="muted" style={{ alignSelf: "center" }}>{message}</span>}
           </div>
         </Card>

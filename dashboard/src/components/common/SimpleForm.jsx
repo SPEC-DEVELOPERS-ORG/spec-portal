@@ -6,7 +6,13 @@ import Field from "./Field";
 // fields: [{ name, label, type?: "text"|"date"|"time"|"url"|"number"|"textarea"|"select", required?, options?: [{ id, name }], placeholder? }]
 // onSubmit(values) must return a promise.
 export default function SimpleForm({ fields, onSubmit, submitLabel = "Save", successText = "Saved." }) {
-  const empty = () => Object.fromEntries(fields.map((f) => [f.name, f.type === "select" ? f.options[0].id : ""]));
+const empty = () =>
+  Object.fromEntries(
+    fields.map((f) => [
+      f.name,
+      f.type === "select" ? (f.options?.[0]?.id ?? "") : "",
+    ])
+  );
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -56,7 +62,9 @@ export default function SimpleForm({ fields, onSubmit, submitLabel = "Save", suc
                 <textarea className="field" value={values[f.name]} onChange={set(f.name)} placeholder={f.placeholder} />
               ) : f.type === "select" ? (
                 <select className="field" value={values[f.name]} onChange={set(f.name)}>
-                  {f.options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+{(f.options ?? []).map((o) => (
+  <option key={o.id} value={o.id}>{o.name}</option>
+))}
                 </select>
               ) : (
                 <input className="field" type={f.type || "text"} value={values[f.name]} onChange={set(f.name)} placeholder={f.placeholder} />

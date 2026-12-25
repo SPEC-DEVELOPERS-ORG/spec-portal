@@ -7,7 +7,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 import App from "./App";
 
-import "./styles/Global.css";
+import "./styles/global.css";
 import "./styles/theme.css";
 
 createRoot(document.getElementById("root")).render(
