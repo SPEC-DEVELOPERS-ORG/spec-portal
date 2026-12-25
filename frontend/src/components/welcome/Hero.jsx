@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Logo from '../Logo'
-import ThemeToggle from '../ThemeToggle'
 
 const rings = [
   { size: 'min(88vmin, 640px)', anim: 'animate-spin-slow', opacity: 'opacity-50' },
@@ -18,9 +17,6 @@ const corners = [
 export default function Hero() {
   return (
     <header className="relative flex min-h-screen items-center justify-center overflow-hidden bg-spec px-6 text-center text-white transition-colors duration-500 dark:bg-[#12394f]">
-      {/* theme toggle: top right corner, scrolls away with the page */}
-      <ThemeToggle className="absolute right-4 top-4 z-20" />
-
       {/* decorative squares */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
         {rings.map((r, i) => (

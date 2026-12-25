@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import ThemeToggle from '../components/ThemeToggle'
 import Logo from '../components/Logo'
 import { getDivision } from '../data/divisions'
 import {  Navigate, } from 'react-router-dom'
@@ -76,10 +75,7 @@ export default function ApplyDivision() {
         <Link to="/" aria-label="Back to the welcome page" className="text-spec">
           <Logo width={58} />
         </Link>
-        <div className="flex items-center gap-4">
-          <ThemeToggle />
-          <Link to="/login" className="text-sm text-mute hover:text-spec">Sign in</Link>
-        </div>
+        <Link to="/login" className="text-sm text-mute hover:text-spec">Sign in</Link>
       </header>
 
       <main className="mx-auto max-w-2xl px-6 py-10">
