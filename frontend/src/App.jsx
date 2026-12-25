@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -17,7 +17,9 @@ import Telegram from './pages/Telegram'
 import Activity from './pages/Activity'
 
 function PublicLayout() {
-  return <><ThemeToggle /><Outlet /></>
+  const isWelcomePage = useLocation().pathname === '/'
+
+  return <><ThemeToggle className={isWelcomePage ? 'absolute right-4 top-3 z-50' : ''} /><Outlet /></>
 }
 
 export default function App() {

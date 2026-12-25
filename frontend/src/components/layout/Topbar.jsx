@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/useAuth'
-import { useTheme } from '../../context/useTheme'
 import { getDivision } from '../../data/divisions'
 import Logo from '../Logo'
 import Avatar from '../ui/Avatar'
+import ThemeToggle from '../ThemeToggle'
 import {
   MenuIcon,
   BellIcon,
   UserIcon,
-  SunIcon,
-  MoonIcon,
   LogOutIcon,
 } from '../ui/Icons'
 
 export default function Topbar({ onToggleSidebar }) {
   const { user, logout } = useAuth()
-  const { dark, toggle } = useTheme()
   const navigate = useNavigate()
 
   const [notifOpen, setNotifOpen] = useState(false)
@@ -140,6 +137,8 @@ export default function Topbar({ onToggleSidebar }) {
           )}
         </div>
 
+        <ThemeToggle />
+
         {/* Profile avatar dropdown */}
         <div ref={profileRef} className="relative">
           <button
@@ -181,25 +180,6 @@ export default function Topbar({ onToggleSidebar }) {
                 <UserIcon className="h-4 w-4 text-mute" />
                 <span>Profile</span>
               </Link>
-
-              <button
-                type="button"
-                role="menuitem"
-                onClick={toggle}
-                className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-ink transition hover:bg-tint"
-              >
-                <span className="flex items-center gap-2.5">
-                  {dark ? (
-                    <SunIcon className="h-4 w-4 text-mute" />
-                  ) : (
-                    <MoonIcon className="h-4 w-4 text-mute" />
-                  )}
-                  <span>{dark ? 'Light mode' : 'Dark mode'}</span>
-                </span>
-                <span className="rounded-full bg-tint px-2 py-0.5 text-[11px] font-medium text-mute">
-                  {dark ? 'Dark' : 'Light'}
-                </span>
-              </button>
 
               <div className="my-1 border-t border-line" />
 
