@@ -1,0 +1,4 @@
+.mentor-feedback-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.mentor-feedback-item:last-child { border-bottom: 0; }
+.mentor-feedback-item > p { margin: 8px 0 0; line-height: 1.5; }
+.mentor-feedback-item .muted { display: block; margin-top: 5px; }

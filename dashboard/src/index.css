@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Global variables */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #263445;
+  --mute: #718096;
+  --muted: #718096;
+  --line: #e5e7eb;
+  --soft: #f1f5f9;
+
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #111827;
+  --surface: #1f2937;
+  --ink: #f9fafb;
+  --mute: #9ca3af;
+  --muted: #9ca3af;
+  --line: #374151;
+  --soft: #374151;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
