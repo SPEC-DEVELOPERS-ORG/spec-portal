@@ -15,7 +15,7 @@ export default function Achievements() {
 
   return (
     <section id="achievements" className="bg-tint px-6 py-10 md:px-12">
-     
+
       <Reveal>
         <h2 className="text-xl font-bold uppercase tracking-[0.2em] text-spec md:text-3xl">
           ACHIEVEMENT AND PAST EVENTS

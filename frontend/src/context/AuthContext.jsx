@@ -1,19 +1,52 @@
-import { createContext, useContext, useState } from 'react'
+import { useState } from 'react'
+import { AuthContext } from './useAuth'
 
-const AuthContext = createContext()
-export const useAuth = () => useContext(AuthContext)
+function readStoredUser() {
+  try {
+    const raw = localStorage.getItem('user')
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
+  }
+}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'))
+  const [user, setUser] = useState(readStoredUser)
 
   const login = (userData) => {
     setUser(userData)
-    localStorage.setItem('user', JSON.stringify(userData))
-  }
-  const logout = () => {
-    setUser(null)
-    localStorage.removeItem('user')
+    try {
+      localStorage.setItem('user', JSON.stringify(userData))
+    } catch {
+      // Ignore storage quota/availability errors in restricted environments.
+    }
   }
 
-  return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>
+  const updateUser = (partial) => {
+    setUser((prev) => {
+      if (!prev) return prev
+      const next = { ...prev, ...partial }
+      try {
+        localStorage.setItem('user', JSON.stringify(next))
+      } catch {
+        // Ignore storage errors.
+      }
+      return next
+    })
+  }
+
+  const logout = () => {
+    setUser(null)
+    try {
+      localStorage.removeItem('user')
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  return (
+    <AuthContext.Provider value={{ user, login, updateUser, logout }}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
