@@ -1,0 +1,37 @@
+/* Light Mode */
+:root {
+  --bg-color: #f1f7fa;
+  --surface-color: #ffffff;
+  --text-color: #16313f;
+  --muted-color: #5a7280;
+  --border-color: #d8e4ea;
+  --primary-color: #2582b0;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg-color: #0c1a22;
+  --surface-color: #13262f;
+  --text-color: #e6f2f8;
+  --muted-color: #93aebb;
+  --border-color: #234050;
+  --primary-color: #4bb0e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+}

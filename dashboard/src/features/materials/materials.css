@@ -1,0 +1,198 @@
+.material-share-modes {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+
+.material-share-modes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.material-share-modes button:hover {
+  color: var(--ink);
+}
+
+.material-share-modes button.is-active {
+  border-color: var(--line);
+  background: var(--soft);
+  color: var(--accent);
+}
+
+.material-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 190px;
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--mute);
+  text-align: center;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.material-dropzone.is-dragging {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.material-dropzone > svg {
+  color: var(--accent);
+}
+
+.material-dropzone p {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.material-dropzone label,
+.material-replace {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color 0.18s ease, color 0.18s ease;
+}
+
+.material-dropzone label:hover,
+.material-replace:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.material-file-types {
+  font-size: 12px;
+}
+
+.material-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.material-file-input:focus-visible + svg {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.material-file-error {
+  margin: 10px 0 0;
+}
+
+.material-selected-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.material-selected-file > svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.material-file-info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.material-file-info strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.material-file-info span {
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.material-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mute);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.material-remove:hover {
+  background: var(--soft);
+  color: var(--err);
+}
+
+.material-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.material-upload-actions p {
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .material-share-modes {
+    display: flex;
+  }
+
+  .material-share-modes button {
+    flex: 1;
+  }
+
+  .material-upload-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material-share-modes button,
+  .material-dropzone,
+  .material-dropzone label,
+  .material-replace,
+  .material-remove {
+    transition: none;
+  }
+}
