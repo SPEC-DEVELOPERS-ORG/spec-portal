@@ -9,8 +9,10 @@ export default function MyDivision() {
   const { user } = useAuth()
   const assignedDivision = getUserDivision(user)
 
-  if (assignedDivision) return <DivisionDetails divisionSlug={assignedDivision.slug} />
-  if (!isAdmin(user)) return <AccessPending user={user} />
+  if (!isAdmin(user)) {
+    if (assignedDivision) return <DivisionDetails divisionSlug={assignedDivision.slug} />
+    return <AccessPending user={user} />
+  }
 
   return <section className="space-y-6">
     <header>

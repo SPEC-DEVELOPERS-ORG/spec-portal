@@ -94,6 +94,14 @@ test('admins landing on My Division see all division choices', () => {
   }
 })
 
+test('admins with an assigned division still see all division choices', () => {
+  const html = render({ ...admin, division: 'development' }, '/my-division')
+  assert.match(html, /Choose a division/)
+  for (const slug of ['development', 'competitive', 'capacity-development']) {
+    assert.match(html, new RegExp(`href="/divisions/${slug}"`))
+  }
+})
+
 test('My Division still shows the assigned member division', () => {
   const html = render(member, '/my-division')
   assert.match(html, /About this division/)
