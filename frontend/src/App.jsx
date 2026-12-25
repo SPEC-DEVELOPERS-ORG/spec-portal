@@ -1,7 +1,6 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { AuthProvider } from './context/AuthContext'
-import { useAuth } from './context/useAuth'
 import ProtectedRoute from './components/ProtectedRoute'
 import DivisionRoute from './components/DivisionRoute'
 import Layout from './components/Layout'
@@ -10,6 +9,7 @@ import Welcome from './pages/Welcome'
 import Login from './pages/Login'
 import ApplyDivision from './pages/ApplyDivision'
 import DivisionDetails from './pages/DivisionDetails'
+import MyDivision from './pages/MyDivision'
 import Events from './pages/Events'
 import Profile from './pages/Profile'
 import Showcase from './pages/Showcase'
@@ -18,11 +18,6 @@ import Activity from './pages/Activity'
 
 function PublicLayout() {
   return <><ThemeToggle /><Outlet /></>
-}
-
-function MyDivisionEntry() {
-  const { user } = useAuth()
-  return <DivisionDetails divisionSlug={user?.division} />
 }
 
 export default function App() {
@@ -39,7 +34,7 @@ export default function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
-                <Route path="/my-division" element={<MyDivisionEntry />} />
+                <Route path="/my-division" element={<MyDivision />} />
                 <Route path="/divisions" element={<Navigate to="/my-division" replace />} />
                 <Route element={<DivisionRoute />}>
                   <Route path="/divisions/:slug" element={<DivisionDetails />} />

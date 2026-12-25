@@ -1,0 +1,49 @@
+.btn { border: 0; border-radius: 10px; padding: 10px 20px; font-weight: 600; }
+.btn.primary { background: var(--accent); color: var(--ac-ink); }
+.btn.outline { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.btn.danger { background: transparent; border: 1px solid var(--line); color: var(--err); }
+.btn.sm { padding: 7px 14px; font-size: 14px; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.tag { display: inline-block; font-size: 13px; padding: 1px 10px; border-radius: 99px; background: var(--soft); margin: 2px 4px 2px 0; }
+.tag.outline { background: transparent; border: 1px solid var(--line); }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table-wrap th { color: var(--mute); font-weight: 500; }
+.empty { text-align: center; padding: 28px 16px; color: var(--mute); }
+.empty b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+.list { display: grid; gap: 12px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.row-main { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 220px; }
+.actions { display: flex; gap: 8px; }
+.field { display: block; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar .field { flex: 1; min-width: 160px; }
+.details { margin-top: 10px; font-size: 14px; }
+.details dl { margin: 8px 0 0; display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; }
+.details dt { color: var(--mute); }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+.details .detail-link,
+.details .detail-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.details .detail-link:hover,
+.details .detail-copy:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.details .detail-copy { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.details .detail-copy-feedback { color: var(--ok); font-size: 12px; font-weight: 500; }
+.details .detail-unavailable { color: var(--mute); }
+@media (prefers-reduced-motion: reduce) {
+  .details .detail-link,
+  .details .detail-copy { transition: none; }
+}

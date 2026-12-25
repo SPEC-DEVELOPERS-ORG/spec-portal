@@ -1,0 +1,28 @@
+.project-list-copy {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.project-list-progress {
+  min-width: 170px;
+}
+
+.project-list-progress .field {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.project-live-demo {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 2px;
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .project-list-progress {
+    width: 100%;
+  }
+}
