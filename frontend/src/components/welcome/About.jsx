@@ -4,7 +4,7 @@ import { about } from '../../data/welcomeContent'
 export default function About() {
   return (
     <section id="about" className="flex min-h-screen flex-col px-6 py-10 md:px-12">
-     
+
       <Reveal>
         <h1 className="text-xl font-bold uppercase tracking-[0.2em] text-spec md:text-3xl">
           ABOUT SPEC
@@ -16,9 +16,9 @@ export default function About() {
           <h2 className="mt-2 text-lg text-mute">{about.title}</h2>
         </Reveal>
 
- 
+
         <div className="mt-8 flow-root">
-         
+
           <Reveal delay={200} className="mb-6 w-full md:float-left md:mr-10 md:w-[55%]">
             <img
               src={about.image}

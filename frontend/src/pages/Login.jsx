@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
 import Logo from '../components/Logo'
 import { divisions } from '../data/divisions'
 
@@ -14,15 +14,23 @@ export default function Login() {
   const [error, setError] = useState('')
   const { login } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const redirectTo = location.state?.from?.pathname || '/my-division'
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!id.trim() || !password) return setError('Enter your student ID or email and your password.')
-    if (!division) return setError('Choose your division to continue.')
+    const role = id.toLowerCase().includes('admin') ? 'admin' : 'student'
+    if (role !== 'admin' && !division) return setError('Choose your division to continue.')
     setError('')
     // FAKE login for now. An ID containing "admin" gets the admin role (for testing).
-    login({ name: id.trim(), role: id.toLowerCase().includes('admin') ? 'admin' : 'student', division })
-    navigate(`/divisions/${division}`)
+    login({
+      name: id.trim(),
+      role,
+      division: division || null,
+      membershipStatus: 'approved',
+    })
+    navigate(redirectTo, { replace: true })
   }
 
   return (

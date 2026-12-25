@@ -63,7 +63,7 @@ export default function Hero() {
           >
             Get started
           </Link>
-        
+
         </div>
       </div>
 

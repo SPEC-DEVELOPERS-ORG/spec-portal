@@ -63,7 +63,7 @@ export default function ApplyDivision() {
     if (!form.motivation.trim()) er.motivation = 'Tell us why you want to join.'
     setErrors(er)
     if (Object.keys(er).length) return
-    // TODO: send `form` to the backend. For now the application is only shown as sent.
+    // Keep application submission local in this frontend-only flow.
     setSent(true)
   }
 
