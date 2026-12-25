@@ -8,7 +8,7 @@ function MoonIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5"><path d="M20.4 15.4A8.5 8.5 0 0 1 8.6 3.6 8.5 8.5 0 1 0 20.4 15.4Z" /></svg>
 }
 
-export default function ThemeToggle({ className = 'fixed right-24 top-4 z-50' }) {
+export default function ThemeToggle({ className = ' right-24 top-4 z-50' }) {
   const { dark, toggle } = useTheme()
   return <button type="button" onClick={toggle} aria-pressed={dark} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-page text-spec shadow-sm transition hover:border-spec hover:bg-tint ${className}`}>
     {dark ? <MoonIcon /> : <SunIcon />}

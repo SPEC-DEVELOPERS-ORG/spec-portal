@@ -5,6 +5,7 @@ import { useTheme } from '../../context/useTheme'
 import { getDivision } from '../../data/divisions'
 import Logo from '../Logo'
 import Avatar from '../ui/Avatar'
+import ThemeToggle from '../ThemeToggle'
 import {
   MenuIcon,
   BellIcon,
@@ -97,10 +98,13 @@ export default function Topbar({ onToggleSidebar }) {
             aria-expanded={notifOpen}
             className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-ink transition hover:bg-tint"
           >
+            
             <BellIcon className="h-5 w-5" />
+            
             {unreadCount > 0 && (
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-spec ring-2 ring-page" />
             )}
+            
           </button>
 
           {notifOpen && (

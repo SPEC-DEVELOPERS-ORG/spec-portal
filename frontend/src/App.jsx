@@ -4,7 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import DivisionRoute from './components/DivisionRoute'
 import Layout from './components/Layout'
-import ThemeToggle from './components/ThemeToggle'
+
 import Welcome from './pages/Welcome'
 import Login from './pages/Login'
 import ApplyDivision from './pages/ApplyDivision'
@@ -17,7 +17,7 @@ import Telegram from './pages/Telegram'
 import Activity from './pages/Activity'
 
 function PublicLayout() {
-  return <><ThemeToggle /><Outlet /></>
+  return <><Outlet /></>
 }
 
 export default function App() {
