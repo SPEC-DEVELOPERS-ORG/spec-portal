@@ -29,4 +29,6 @@ export function ThemeProvider({ children }) {
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
 }
 
+// The context hook is intentionally exported with its provider for app consumers.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => useContext(ThemeContext);

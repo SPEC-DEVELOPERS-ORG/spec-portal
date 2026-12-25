@@ -1,0 +1,26 @@
+.member-progress-stats { margin: 16px 0; }
+.member-progress-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 16px; align-items: start; }
+.member-progress-list-card { min-width: 0; }
+.member-progress-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr); gap: 12px; margin-bottom: 14px; }
+.member-progress-toolbar label { display: grid; gap: 6px; color: var(--mute); font-size: 13px; }
+.member-progress-toolbar .field { width: 100%; color: var(--ink); }
+.member-progress-select { display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.member-progress-select:hover { color: var(--accent); }
+.member-progress-selected td { background: var(--soft); }
+.member-progress-detail { min-width: 0; }
+.member-progress-person { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.member-progress-person h2 { margin: 0; font-size: 19px; }
+.member-progress-person p { margin: 3px 0 0; }
+.member-progress-section { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.member-progress-section:last-child { border-bottom: 0; padding-bottom: 0; }
+.member-progress-section h3 { margin: 0 0 7px; font-size: 14px; }
+.member-progress-section p { margin: 0; line-height: 1.5; }
+.member-progress-records { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.member-progress-records li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.member-progress-records li > span { display: grid; gap: 2px; min-width: 0; }
+.member-progress-records small { color: var(--mute); }
+@media (max-width: 1050px) { .member-progress-layout { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .member-progress-toolbar { grid-template-columns: 1fr; }
+  .member-progress-records li { align-items: flex-start; }
+}

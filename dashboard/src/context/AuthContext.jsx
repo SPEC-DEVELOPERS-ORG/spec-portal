@@ -1,17 +1,21 @@
 import { createContext, useContext, useState } from "react";
 import { login as loginRequest, STAFF_ROLES } from "../services/auth";
-
 const KEY = "spec_dashboard_session";
 const AuthContext = createContext(null);
 
 function readSession() {
   try {
-    return JSON.parse(localStorage.getItem(KEY));
+    const session = JSON.parse(localStorage.getItem(KEY));
+
+    if (!session?.user || !session?.token) {
+      return null;
+    }
+
+    return session;
   } catch {
     return null;
   }
 }
-
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(readSession);
 
@@ -22,10 +26,18 @@ export function AuthProvider({ children }) {
       throw new Error("NOT_STAFF");
     }
 
-    localStorage.setItem(KEY, JSON.stringify(data));
-    setSession(data);
+    const nextSession = {
+      ...data,
+      user: {
+        ...data.user,
+        email: data.user.email || email.trim(),
+      },
+    };
 
-    return data.user;
+    localStorage.setItem(KEY, JSON.stringify(nextSession));
+    setSession(nextSession);
+
+    return nextSession.user;
   }
 
   function logout() {
@@ -47,4 +59,6 @@ export function AuthProvider({ children }) {
   );
 }
 
+// The context hook is intentionally exported with its provider for app consumers.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);

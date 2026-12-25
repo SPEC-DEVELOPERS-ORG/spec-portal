@@ -18,9 +18,6 @@ export default function ThemeToggle() {
         {dark ? <Sun size={19} /> : <Moon size={19} />}
       </span>
 
-      <span className="theme-label">
-        {dark ? "Light Mode" : "Dark Mode"}
-      </span>
     </button>
   );
 }

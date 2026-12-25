@@ -1,4 +1,4 @@
-// Sidebar items for each role. The same layout reads this file.
+// Sidebar navigation items for each role.
 export const MENUS = {
   executive: [
     { label: "Club Overview", path: "/executive/overview" },
@@ -8,20 +8,78 @@ export const MENUS = {
     { label: "Manage Projects", path: "/executive/projects" },
     { label: "Reports", path: "/executive/reports" },
   ],
-  division_lead: [
-    { label: "Division Overview", path: "/lead/overview" },
-    { label: "Manage Members", path: "/lead/members" },
-    { label: "Manage Activities", path: "/lead/activities" },
-    { label: "Division Projects", path: "/lead/projects" },
-    { label: "Attendance", path: "/lead/attendance" },
-    { label: "Progress Reports", path: "/lead/progress" },
-  ],
+
+  division_head: [
+  { label: "Division Overview", path: "/head/overview" },
+  { label: "Applications", path: "/head/applications" },
+  { label: "Manage Members", path: "/head/members" },
+  { label: "Team Management", path: "/head/teams" },
+
+  {
+    group: "Management",
+    items: [
+      { label: "Responsibilities", path: "/head/responsibilities" },
+      { label: "Member Progress", path: "/head/member-progress" },
+      { label: "Manage Activities", path: "/head/activities" },
+      { label: "Manage Projects", path: "/head/projects" },
+      { label: "Training Sessions", path: "/head/training" },
+      { label: "Attendance", path: "/head/attendance" },
+    ],
+  },
+
+  {
+    group: "Learning",
+    items: [
+      { label: "Learning Materials", path: "/head/materials" },
+      { label: "Learning Roadmap", path: "/head/roadmap" },
+    ],
+  },
+
+  { label: "Announcements", path: "/head/announcements" },
+  { label: "Progress Reports", path: "/head/reports" },
+],
   mentor: [
-    { label: "Assigned Mentees", path: "/mentor/mentees" },
-    { label: "Assigned Projects", path: "/mentor/projects" },
-    { label: "Review Submissions", path: "/mentor/submissions" },
+    { label: "Mentor Overview", path: "/mentor/overview" },
+    {
+      group: "My Mentees",
+      items: [
+        { label: "Assigned Mentees", path: "/mentor/mentees" },
+        { label: "Mentee Profiles", path: "/mentor/profiles" },
+        { label: "Mentee Progress", path: "/mentor/mentee-progress" },
+      ],
+    },
+    {
+      group: "Mentorship Sessions",
+      items: [
+        { label: "Schedule Session", path: "/mentor/sessions/schedule" },
+        { label: "Upcoming Sessions", path: "/mentor/sessions" },
+        { label: "Session History", path: "/mentor/sessions/history" },
+      ],
+    },
+    {
+      group: "Assigned Projects",
+      items: [
+        { label: "View Projects", path: "/mentor/projects" },
+        { label: "Project Progress", path: "/mentor/projects/progress" },
+        { label: "Project Feedback", path: "/mentor/projects/feedback" },
+      ],
+    },
+    {
+      group: "Review Submissions",
+      items: [
+        { label: "Pending Reviews", path: "/mentor/reviews" },
+        { label: "Reviewed Submissions", path: "/mentor/reviews/done" },
+      ],
+    },
     { label: "Give Feedback", path: "/mentor/feedback" },
-    { label: "Training Activities", path: "/mentor/training" },
-    { label: "Reports", path: "/mentor/reports" },
+    {
+      group: "Training Activities",
+      items: [
+        { label: "Create Training", path: "/mentor/training/create" },
+        { label: "Training History", path: "/mentor/training" },
+      ],
+    },
+    { label: "Learning Materials", path: "/mentor/materials" },
+    { label: "Mentorship Reports", path: "/mentor/reports" },
   ],
 };

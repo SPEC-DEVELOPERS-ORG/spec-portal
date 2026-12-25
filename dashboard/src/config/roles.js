@@ -1,6 +1,6 @@
 export const ROLES = {
   EXECUTIVE: "executive",
-  LEAD: "division_lead",
+  HEAD: "division_head",
   MENTOR: "mentor",
 };
 
@@ -9,13 +9,13 @@ export const STAFF_ROLES = Object.values(ROLES);
 
 export const ROLE_LABEL = {
   executive: "Executive",
-  division_lead: "Division Lead",
+  division_head: "Division Head",
   mentor: "Mentor",
 };
 
 // First page each role sees after login
 export const ROLE_HOME = {
   executive: "/executive/overview",
-  division_lead: "/lead/overview",
-  mentor: "/mentor/mentees",
+  division_head: "/head/overview",
+  mentor: "/mentor/overview",
 };

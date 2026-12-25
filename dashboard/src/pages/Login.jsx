@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ROLE_HOME } from "../services/auth";
 import logo from "../assets/spec-logo.png";
-import "../styles/Login.css";
+import "../styles/login.css";
 import ThemeToggle from "../components/ThemeToggle";
 
 
@@ -18,7 +18,14 @@ export default function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to={ROLE_HOME[user.role]} replace />;
+  if (user) {
+  return (
+    <Navigate
+      to={ROLE_HOME[user.role] || "/login"}
+      replace
+    />
+  );
+}
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -30,7 +37,7 @@ export default function Login() {
     setBusy(true);
     try {
       const u = await login(email.trim(), password);
-      navigate(ROLE_HOME[u.role], { replace: true });
+      navigate(ROLE_HOME[u.role] || "/login", { replace: true });
     } catch (err) {
       setError(err.message === "NOT_STAFF" ? "staff-only" : err.message || "Something went wrong. Try again.");
     } finally {
